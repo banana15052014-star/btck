@@ -1,0 +1,56 @@
+/* Biến màu và font dùng chung cho trang đăng ký. */
+:root {
+  font-family: Arial, sans-serif;
+  color: #33392d;
+  background: #f3efdf;
+  --green: #68764f;
+  --green-dark: #4c593b;
+  --cream: #fffdf6;
+  --line: #e3dece;
+}
+
+/* Reset kích thước phần tử, căn giữa thẻ đăng ký trong trang. */
+* { box-sizing: border-box; }
+body { display: grid; min-height: 100vh; margin: 0; padding: 24px; place-items: center; }
+
+/* Thẻ chứa toàn bộ biểu mẫu đăng ký. */
+.auth-card { width: min(100%, 390px); padding: 36px; border: 1px solid var(--line); border-radius: 12px; background: var(--cream); box-shadow: 0 12px 35px rgba(54, 60, 42, .08); }
+
+/* Logo thương hiệu và tiêu đề trang. */
+.brand { color: var(--green); font-size: 13px; font-weight: 700; letter-spacing: .16em; text-decoration: none; }
+h1 { margin: 30px 0 8px; font-size: 28px; }
+.intro { margin: 0 0 25px; color: #777a6e; font-size: 14px; }
+
+/* Bố cục biểu mẫu, nhãn và trường nhập liệu. */
+form { display: grid; gap: 10px; }
+label { margin-top: 5px; font-size: 13px; font-weight: 600; }
+input:not([type="checkbox"]) { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; outline: none; background: #fffefa; font: inherit; }
+
+/* Trạng thái focus cho ô nhập liệu. */
+input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(104, 118, 79, .12); }
+
+/* Ô mật khẩu có nút hiện/ẩn. */
+.password-field { position: relative; }
+.password-field input { padding-right: 55px; }
+.password-toggle { position: absolute; top: 50%; right: 10px; border: 0; color: var(--green-dark); background: transparent; cursor: pointer; transform: translateY(-50%); }
+
+/* Đồng ý điều khoản và liên kết điều khoản sử dụng. */
+.terms { display: flex; align-items: flex-start; gap: 8px; margin: 5px 0 0; color: #55594d; font-size: 12px; font-weight: 400; line-height: 1.5; }
+.terms input { margin: 2px 0 0; accent-color: var(--green); }
+.terms a { color: var(--green-dark); font-weight: 600; text-decoration: none; }
+
+/* Nút đăng ký chính. */
+.primary-button { width: 100%; min-height: 44px; margin-top: 8px; border: 0; border-radius: 6px; color: white; background: var(--green); cursor: pointer; font-size: 14px; font-weight: 600; }
+
+/* Liên kết sang trang đăng nhập và thông báo trạng thái. */
+.primary-button:hover { background: var(--green-dark); }
+.switch-page { margin: 22px 0 0; color: #777a6e; text-align: center; font-size: 13px; }
+.switch-page a { color: var(--green-dark); font-weight: 600; text-decoration: none; }
+.status-message { min-height: 16px; margin: 12px 0 0; color: var(--green-dark); text-align: center; font-size: 12px; line-height: 1.5; }
+.status-message.is-error { color: #ad453d; }
+
+/* Điều chỉnh giao diện khi xem trên màn hình nhỏ. */
+@media (max-width: 440px) {
+  body { padding: 16px; }
+  .auth-card { padding: 28px 22px; }
+}
