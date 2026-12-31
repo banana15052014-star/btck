@@ -1,0 +1,857 @@
+/* Font, màu chữ và các biến màu dùng lại xuyên suốt trang bảng màu. */
+:root {
+  /* Chọn Inter trước, sau đó dùng Segoe UI/Arial nếu máy không có Inter. */
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  /* Màu chữ mặc định của toàn trang. */
+  color: #23332d;
+  /* Màu nền kem nhạt làm nền ngoài cho trang. */
+  background: #f5f6f1;
+  /* Không tự tạo kiểu đậm/nghiêng thêm nếu font thực tế không có kiểu đó. */
+  font-synthesis: none;
+  /* Cho phép trình duyệt làm mịn và căn hình dáng chữ tốt hơn. */
+  text-rendering: optimizeLegibility;
+  /* Màu xanh chủ đạo dùng cho nút, logo và điểm nhấn. */
+  --green: #214e42;
+  /* Màu xanh đậm dùng khi hover nút chính. */
+  --green-dark: #193d34;
+  /* Màu chữ phụ dùng cho nội dung ít quan trọng. */
+  --muted: #77827c;
+  /* Màu viền dùng cho thẻ, ô nhập và nút. */
+  --line: #e0e5df;
+}
+
+/* Dùng border-box để width/height bao gồm cả padding và border. */
+* { box-sizing: border-box; }
+
+/* Cuộn tới các mục neo trong trang một cách mượt mà. */
+html { scroll-behavior: smooth; }
+
+/* Nền và kích thước tối thiểu của toàn trang; tránh bố cục hẹp hơn 320px. */
+body {
+  /* Ngăn trang bị co nhỏ hơn kích thước tối thiểu dành cho điện thoại. */
+  min-width: 320px;
+  /* Đảm bảo thân trang cao ít nhất bằng toàn bộ chiều cao màn hình. */
+  min-height: 100vh;
+  /* Xóa margin mặc định của trình duyệt. */
+  margin: 0;
+  /* Cùng màu nền với :root để trang không bị đổi màu ở một số trình duyệt. */
+  background: #f5f6f1;
+}
+
+/* Nút và danh sách chọn kế thừa font/màu giao diện thay vì kiểu mặc định của trình duyệt. */
+button, select { font: inherit; }
+button { color: inherit; }
+
+/* Header dính ở đầu màn hình khi cuộn; ba cột lần lượt chứa logo, menu và thao tác tài khoản. */
+.site-header {
+  /* Giữ header ở đầu màn hình thay vì cuộn theo toàn bộ trang. */
+  position: sticky;
+  /* Đưa header lên trên nội dung khác để không bị thẻ trang che. */
+  z-index: 5;
+  /* Neo header sát mép trên sau khi sticky bắt đầu hoạt động. */
+  top: 0;
+  /* Dùng CSS Grid để chia header thành ba khu vực độc lập. */
+  display: grid;
+  /* Cột trái và phải cân bằng nhau; cột giữa vừa đủ chứa menu. */
+  grid-template-columns: 1fr auto 1fr;
+  /* Căn tất cả phần tử theo trục dọc ở giữa header. */
+  align-items: center;
+  /* Giới hạn chiều cao tối thiểu và cho header thêm chiều cao khi cần. */
+  min-height: 66px;
+  /* Tạo khoảng trống hai bên, đồng thời giới hạn chiều rộng tới 1120px ở màn hình lớn. */
+  padding: 0 max(28px, calc((100% - 1120px) / 2));
+  /* Vẽ đường kẻ mờ dưới header để phân cách khỏi nội dung. */
+  border-bottom: 1px solid rgba(35, 51, 45, .08);
+  /* Nền trắng hơi trong suốt cho hiệu ứng kính. */
+  background: rgba(250, 251, 247, .94);
+  /* Làm mờ nội dung phía sau header trên trình duyệt hỗ trợ backdrop-filter. */
+  backdrop-filter: blur(14px);
+}
+
+/* Logo gồm chữ thương hiệu và ô ký hiệu chữ S. */
+.brand {
+  /* Sắp xếp ô chữ S và tên thương hiệu theo chiều ngang. */
+  display: inline-flex;
+  /* Căn logo theo trục dọc. */
+  align-items: center;
+  /* Neo logo về đầu cột trái trong Grid. */
+  justify-self: start;
+  /* Tạo khoảng cách giữa ô chữ S và tên thương hiệu. */
+  gap: 9px;
+  /* Màu chữ xanh tối của tên thương hiệu. */
+  color: #1d3029;
+  /* Dùng font có chân để tạo phong cách thương hiệu. */
+  font-family: Georgia, "Times New Roman", serif;
+  /* Kích thước tên thương hiệu. */
+  font-size: 19px;
+  /* Làm tên thương hiệu nổi bật. */
+  font-weight: 700;
+  /* Bỏ gạch chân mặc định của thẻ liên kết. */
+  text-decoration: none;
+}
+
+/* Tạo ô vuông bo góc để làm nền cho ký hiệu thương hiệu. */
+.brand-mark {
+  /* Dùng Grid để căn chữ S chính xác vào giữa ô vuông. */
+  display: grid;
+  /* Chiều rộng biểu tượng thương hiệu. */
+  width: 30px;
+  /* Chiều cao biểu tượng thương hiệu. */
+  height: 30px;
+  /* Căn chữ S vào giữa cả chiều ngang và chiều dọc. */
+  place-items: center;
+  /* Bo góc ô chữ S. */
+  border-radius: 9px;
+  /* Chữ S có màu trắng để nổi trên nền xanh. */
+  color: #fff;
+  /* Nền của ô ký hiệu dùng màu xanh chủ đạo. */
+  background: var(--green);
+  /* Cỡ chữ của ký hiệu S. */
+  font-size: 17px;
+}
+
+/* Menu nằm giữa header; chiều cao bằng header để căn các liên kết theo trục dọc. */
+.main-nav {
+  /* Xếp các liên kết điều hướng theo hàng ngang. */
+  display: flex;
+  /* Căn các liên kết theo trục dọc ở giữa thanh menu. */
+  align-items: center;
+  /* Khoảng cách ngang cố định giữa các mục menu. */
+  gap: 34px;
+  /* Chiều cao bằng header để gạch active nằm sát mép dưới. */
+  height: 66px;
+}
+
+/* Mỗi liên kết chiếm toàn bộ chiều cao menu, giúp vùng bấm dễ sử dụng hơn. */
+.main-nav a {
+  /* Cho phép pseudo-element gạch chân định vị so với chính liên kết. */
+  position: relative;
+  /* Dùng flex để căn nội dung liên kết theo trục dọc. */
+  display: flex;
+  /* Căn chữ của liên kết vào giữa theo chiều dọc. */
+  align-items: center;
+  /* Liên kết cao toàn bộ thanh menu. */
+  height: 100%;
+  /* Màu chữ mặc định của mục chưa được chọn. */
+  color: #68756e;
+  /* Cỡ chữ menu trên màn hình lớn. */
+  font-size: 13px;
+  /* Bỏ gạch chân mặc định của thẻ a. */
+  text-decoration: none;
+}
+
+/* Đổi màu khi rê chuột hoặc khi liên kết đang đại diện cho trang/mục hiện tại. */
+.main-nav a:hover,
+.main-nav a.active { color: var(--green); }
+
+.main-nav a.active { font-weight: 700; }
+
+/* Gạch chân được vẽ bằng pseudo-element để không làm thay đổi kích thước menu. */
+.main-nav a.active::after {
+  /* Neo gạch chân vào mép dưới của liên kết. */
+  position: absolute;
+  /* Tạo khoảng cách đúng từ mép phải đến mép phải của liên kết. */
+  right: 0;
+  /* Đặt gạch chân dính sát mép dưới. */
+  bottom: 0;
+  /* Tạo khoảng cách đúng từ mép trái đến mép trái của liên kết. */
+  left: 0;
+  /* Độ dày gạch chân. */
+  height: 2px;
+  /* Màu gạch chân là màu xanh chủ đạo. */
+  background: var(--green);
+  /* pseudo-element cần content để trình duyệt tạo và hiển thị nó. */
+  content: "";
+}
+
+/* Gom các nút tài khoản và giỏ hàng về phía phải của header. */
+.header-actions {
+  /* Xếp hai nút thao tác cạnh nhau. */
+  display: flex;
+  /* Căn hai nút theo trục dọc ở giữa header. */
+  align-items: center;
+  /* Neo khối thao tác về mép phải của cột header cuối. */
+  justify-self: end;
+  /* Tạo khoảng cách nhỏ giữa nút tài khoản và nút giỏ hàng. */
+  gap: 10px;
+}
+
+/* Hai nút tròn dùng chung kích thước, viền và cách căn biểu tượng. */
+.account-link,
+.cart-button {
+  /* Dùng Grid để icon nằm chính giữa hình tròn. */
+  display: grid;
+  /* Chiều rộng nút tròn. */
+  width: 37px;
+  /* Chiều cao nút tròn. */
+  height: 37px;
+  /* Căn icon vào đúng tâm nút. */
+  place-items: center;
+  /* Viền nhẹ quanh nút tròn. */
+  border: 1px solid #d7e0d8;
+  /* Bo tròn hoàn toàn nút thành hình tròn. */
+  border-radius: 50%;
+  /* Loại bỏ đệm mặc định để SVG luôn nằm chính giữa nút. */
+  padding: 0;
+  /* Màu icon của nút. */
+  color: #31483d;
+  /* Nền trắng của nút. */
+  background: #fff;
+}
+
+/* SVG dùng nét viền thay vì tô kín để đồng nhất với bộ icon dạng outline. */
+.account-link svg,
+.cart-button svg {
+  /* Kích thước chung của icon. */
+  width: 18px;
+  /* Chiều cao chung của icon. */
+  height: 18px;
+  /* Không tô kín các hình bên trong SVG. */
+  fill: none;
+  /* Dùng currentColor để icon kế thừa màu của nút cha. */
+  stroke: currentColor;
+  /* Bo đầu mũi và đầu đoạn đường SVG. */
+  stroke-linecap: round;
+  /* Bo các góc nối trong SVG. */
+  stroke-linejoin: round;
+  /* Độ dày nét của icon. */
+  stroke-width: 1.6;
+}
+
+/* Làm chấm số lượng bám vào góc trên bên phải của nút giỏ hàng. */
+.cart-button {
+  /* Cho phép huy hiệu số lượng định vị theo nút giỏ hàng. */
+  position: relative;
+  /* Thể hiện nút là thành phần có thể nhấn. */
+  cursor: pointer;
+}
+
+/* Huy hiệu số lượng nằm nổi trên nút giỏ hàng; min-width giữ số 1 chữ số cân giữa. */
+.cart-count {
+  /* Định vị huy hiệu so với nút giỏ hàng. */
+  position: absolute;
+  /* Đẩy huy hiệu lên phía trên nút. */
+  top: -5px;
+  /* Đẩy huy hiệu sang bên phải nút. */
+  right: -5px;
+  /* Dùng Grid để căn số ở chính giữa huy hiệu. */
+  display: grid;
+  /* Giữ huy hiệu tối thiểu rộng đủ cho một chữ số. */
+  min-width: 17px;
+  /* Chiều cao cố định của huy hiệu. */
+  height: 17px;
+  /* Tạo khoảng đệm ngang cho trường hợp số lượng có nhiều chữ số. */
+  padding: 0 4px;
+  /* Căn số ở giữa cả chiều ngang và chiều dọc. */
+  place-items: center;
+  /* Viền trắng tạo khoảng tách huy hiệu khỏi nút. */
+  border: 2px solid #fafbf7;
+  /* Bo tròn huy hiệu thành hình viên thuốc. */
+  border-radius: 20px;
+  /* Chữ số có màu trắng. */
+  color: #fff;
+  /* Nền huy hiệu dùng màu xanh chủ đạo. */
+  background: var(--green);
+  /* Cỡ chữ nhỏ để vừa với huy hiệu. */
+  font-size: 9px;
+  /* In đậm số lượng trong huy hiệu. */
+  font-weight: 700;
+}
+
+/* Giới hạn chiều rộng nội dung và căn giữa; padding tạo khoảng thở trên/dưới. */
+.page-content {
+  /* Chiều rộng tối đa 1120px hoặc trừ 56px khỏi màn hình nếu nhỏ hơn. */
+  width: min(1120px, calc(100% - 56px));
+  /* Căn khối nội dung ra giữa và bỏ margin dọc mặc định. */
+  margin: 0 auto;
+  /* Tạo khoảng cách 38px phía trên và 54px phía dưới nội dung. */
+  padding: 38px 0 54px;
+}
+
+/* Đặt tiêu đề bộ sưu tập bên trái và thông tin giao hàng bên phải. */
+.section-heading {
+  /* Xếp tiêu đề và thông tin giao hàng trên cùng một hàng. */
+  display: flex;
+  /* Căn hai khối theo mép dưới để thông tin thấp tương ứng tiêu đề. */
+  align-items: flex-end;
+  /* Đẩy hai khối về hai mép trái/phải của hàng. */
+  justify-content: space-between;
+  /* Tạo khoảng cách tối thiểu giữa hai khối. */
+  gap: 20px;
+}
+
+/* Dòng giới thiệu nhỏ phía trên tiêu đề chính. */
+.eyebrow {
+  /* Xóa margin trên do reset; đặt margin dưới để tách khỏi tiêu đề. */
+  margin: 0 0 8px;
+  /* Màu chữ xanh-xám nhẹ. */
+  color: #849087;
+  /* Cỡ chữ nhỏ dành cho nhãn phụ. */
+  font-size: 11px;
+  /* Làm nhãn phụ nổi bật. */
+  font-weight: 700;
+  /* Giãn khoảng cách giữa các chữ tạo cảm giác nhãn kiểu tiêu đề. */
+  letter-spacing: .12em;
+  /* Đổi toàn bộ chữ thành chữ hoa. */
+  text-transform: uppercase;
+}
+
+/* Chuẩn hóa khoảng cách phía trên các tiêu đề và đoạn văn; từng khối tự đặt margin dưới. */
+h1,
+h2,
+p { margin-top: 0; }
+
+/* Tiêu đề chính co giãn theo viewport; line-height gọn để giữ khối tiêu đề cân đối. */
+h1 {
+  /* Không để tiêu đề tự thừa margin dưới. */
+  margin-bottom: 0;
+  /* Màu chữ xanh đậm của tiêu đề. */
+  color: #263b32;
+  /* Dùng font chung để các dấu tiếng Việt hiển thị ổn định trên tiêu đề. */
+  font-family: inherit;
+  /* Cỡ chữ co giãn: nhỏ nhất 26px, lớn nhất 36px, linh hoạt ở 3.2vw. */
+  font-size: clamp(26px, 3.2vw, 36px);
+  /* Hơi kéo chữ lại gần nhau để tiêu đề trông gọn. */
+  letter-spacing: -.035em;
+  /* Chiều cao dòng 116% cỡ chữ giúp các dòng không quá rời nhau. */
+  line-height: 1.16;
+}
+
+/* Phần tên bộ sưu tập trong tiêu đề dùng màu xanh nhạt hơn. */
+h1 span { color: #70816f; }
+
+/* Nhãn giao hàng dạng viên thuốc, không xuống dòng để giữ biểu tượng và nội dung liền nhau. */
+.delivery-note {
+  /* Xếp chấm trạng thái và chữ trên cùng một hàng. */
+  display: flex;
+  /* Căn chấm và chữ theo trục dọc. */
+  align-items: center;
+  /* Khoảng cách giữa chấm xanh và nội dung chữ. */
+  gap: 7px;
+  /* Đưa nhãn xuống sát mép dưới hàng tiêu đề. */
+  margin: 0 0 3px;
+  /* Tạo đệm xung quanh nội dung nhãn. */
+  padding: 8px 11px;
+  /* Viền xanh nhạt bao quanh nhãn. */
+  border: 1px solid #dfe8de;
+  /* Bo tròn nhãn thành dạng viên thuốc. */
+  border-radius: 20px;
+  /* Màu chữ xanh đậm của nhãn. */
+  color: #41644e;
+  /* Nền xanh nhạt minh họa trạng thái giao hàng. */
+  background: #edf4ec;
+  /* Cỡ chữ nhỏ của nhãn. */
+  font-size: 11px;
+  /* Làm chữ nhãn nổi bật. */
+  font-weight: 700;
+  /* Không cho nhãn tự xuống dòng thành nhiều hàng. */
+  white-space: nowrap;
+}
+
+/* Chấm xanh minh họa trạng thái giao hàng. */
+.delivery-note span {
+  /* Chiều ngang chấm trạng thái. */
+  width: 7px;
+  /* Chiều cao chấm trạng thái. */
+  height: 7px;
+  /* Bo tròn chấm thành hình tròn. */
+  border-radius: 50%;
+  /* Màu xanh của chấm trạng thái. */
+  background: #76a878;
+  /* Tạo vầng sáng mờ quanh chấm xanh. */
+  box-shadow: 0 0 0 3px rgba(118, 168, 120, .15);
+}
+
+/* Danh sách bộ lọc có thể xuống hàng khi thiếu chỗ. */
+.category-list {
+  /* Xếp các chip lọc theo hàng ngang. */
+  display: flex;
+  /* Cho phép chip chuyển xuống hàng mới nếu không đủ chiều rộng. */
+  flex-wrap: wrap;
+  /* Khoảng cách ngang/dọc giữa các chip. */
+  gap: 8px;
+  /* Tạo khoảng cách phía trên và dưới nhóm lọc. */
+  margin: 22px 0 18px;
+}
+
+/* Nút lọc dạng chip; transition làm màu nền/viền đổi nhẹ khi tương tác. */
+.category-chip {
+  /* Chiều cao tối thiểu của chip; phần đệm có thể làm chip cao hơn. */
+  min-height: 34px;
+  /* Đệm ngang để chữ không sát viền chip. */
+  padding: 0 14px;
+  /* Viền xám nhạt quanh chip. */
+  border: 1px solid #dfe4dd;
+  /* Bo tròn chip thành dạng viên thuốc. */
+  border-radius: 22px;
+  /* Màu chữ mặc định của chip. */
+  color: #647169;
+  /* Nền trắng của chip chưa chọn. */
+  background: #fff;
+  /* Dùng con trỏ bàn tay để báo chip có thể nhấn. */
+  cursor: pointer;
+  /* Cỡ chữ nhỏ của chip. */
+  font-size: 11px;
+  /* Làm chữ chip đậm vừa phải. */
+  font-weight: 600;
+  /* Làm màu chữ, nền và viền chuyển dần khi tương tác. */
+  transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+
+/* Viền chip đậm hơn một chút khi người dùng rê chuột. */
+.category-chip:hover { border-color: #9eb3a4; }
+
+/* Lớp active do giao diện thêm vào để đánh dấu bộ lọc hiện hành. */
+.category-chip.active {
+  /* Nền và viền chip active dùng màu xanh chủ đạo. */
+  border-color: var(--green);
+  /* Chữ chip active chuyển sang trắng để tương phản. */
+  color: #fff;
+  /* Nền chip active là màu xanh chủ đạo. */
+  background: var(--green);
+}
+
+/* Khung chi tiết chia thành vùng màu và vùng thông tin; overflow giữ bo góc gọn. */
+.featured-color {
+  /* Chia thẻ thành hai cột bằng CSS Grid. */
+  display: grid;
+  /* Cột màu tối thiểu 240px; cột thông tin rộng hơn xấp xỉ 1.35 lần. */
+  grid-template-columns: minmax(240px, .82fr) 1.35fr;
+  /* Chiều cao tối thiểu của thẻ. */
+  min-height: 235px;
+  /* Cắt nội dung nếu vượt quá mép bo góc. */
+  overflow: hidden;
+  /* Viền xám nhạt của thẻ. */
+  border: 1px solid #dce3db;
+  /* Bo góc thẻ lớn. */
+  border-radius: 16px;
+  /* Nền trắng của khu vực thông tin. */
+  background: #fff;
+  /* Tạo bóng nhẹ làm thẻ nổi khỏi nền trang. */
+  box-shadow: 0 8px 24px rgba(32, 54, 42, .055);
+}
+
+/* Mảng màu lớn; flex đẩy mã lên trên và tên màu xuống dưới. */
+.featured-swatch {
+  position: relative;
+  display: flex;
+  min-height: 235px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  color: #fff;
+  background: #2f5147;
+  transition: background-color .2s ease;
+}
+
+/* Màu nền được cập nhật theo màu đang chọn; chuyển màu có hiệu ứng ngắn. */
+.featured-code {
+  align-self: flex-start;
+  padding: 6px 9px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 15px;
+  background: rgba(255,255,255,.14);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Tên bộ sưu tập hiển thị nhỏ phía trên tên màu chính. */
+.featured-name span {
+  color: rgba(255,255,255,.78);
+  font-size: 11px;
+}
+
+/* Tên màu chính trong vùng xem trước; dùng font giao diện để dấu tiếng Việt rõ nét. */
+.featured-name h2 {
+  margin: 4px 0 0;
+  /* Kế thừa font giao diện để tránh lỗi căn dấu ở font serif. */
+  font-family: inherit;
+  font-size: 27px;
+}
+
+/* Căn giữa phần mô tả và tùy chọn theo chiều dọc trong nửa phải của thẻ. */
+.featured-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 28px;
+}
+
+/* Giới hạn độ dài dòng mô tả để tránh các hàng chữ quá rộng. */
+.selected-description {
+  max-width: 550px;
+  margin: 0 0 17px;
+  color: #6b7770;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Các nút loại không gian và độ bóng xếp cạnh nhau, tự xuống dòng trên màn hình hẹp. */
+.product-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 20px;
+}
+
+/* Kiểu mặc định của từng lựa chọn sản phẩm. */
+.option-button {
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid #e0e5df;
+  border-radius: 7px;
+  color: #68756c;
+  background: #fff;
+  cursor: pointer;
+  font-size: 10px;
+}
+
+/* Lựa chọn hiện hành được tô nền nhẹ; trạng thái này được cập nhật bằng JavaScript. */
+.option-button.selected {
+  border-color: #c4d2c8;
+  color: var(--green);
+  background: #eff4ef;
+  font-weight: 700;
+}
+
+/* Dung tích, giá và nút mua nằm trên cùng một hàng; gap tạo khoảng cách đồng đều. */
+.purchase-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Danh sách dung tích có chiều cao thống nhất với các điều khiển bên cạnh. */
+.volume-select select {
+  min-width: 65px;
+  height: 37px;
+  padding: 0 10px;
+  border: 1px solid #e0e5df;
+  border-radius: 7px;
+  color: #526057;
+  background: #fff;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/* margin-right:auto đẩy nút mua về mép phải, giữ giá cạnh dung tích. */
+.price {
+  margin-right: auto;
+  color: #263b32;
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Nút thêm giỏ là hành động chính trong khu vực mua hàng. */
+.add-button {
+  min-height: 38px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--green);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.add-button:hover { background: var(--green-dark); }
+.add-button span { margin-left: 5px; font-size: 15px; }
+
+/* Liên kết sao chép mã màu dùng kiểu nhẹ để không cạnh tranh với nút mua. */
+.copy-code {
+  align-self: flex-start;
+  margin-top: 13px;
+  padding: 0;
+  border: 0;
+  color: #7a867d;
+  background: transparent;
+  cursor: pointer;
+  font-size: 10px;
+}
+
+/* Làm mã HEX nổi hơn phần mô tả thao tác sao chép. */
+.copy-code span {
+  margin-left: 4px;
+  color: #405b4c;
+  font-weight: 700;
+}
+
+/* Tiêu đề danh sách căn đáy với tổng số màu ở phía đối diện. */
+.colors-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 31px 0 14px;
+}
+
+/* Tiêu đề phụ trong cùng font giao diện để các dấu tiếng Việt không bị lệch. */
+.colors-heading h2 {
+  margin: 0 0 4px;
+  color: #2c4035;
+  /* Giữ nhất quán với cách hiển thị dấu tiếng Việt của các tiêu đề khác. */
+  font-family: inherit;
+  font-size: 20px;
+}
+
+/* Dòng hướng dẫn ngắn bên dưới tiêu đề danh sách. */
+.colors-heading p {
+  margin: 0;
+  color: #8a948d;
+  font-size: 11px;
+}
+
+/* Tổng số màu được căn theo đáy hàng tiêu đề. */
+.result-count {
+  padding-bottom: 2px;
+  color: #879189;
+  font-size: 11px;
+}
+
+/* Khu vực thông báo tải dữ liệu hoặc lỗi Firebase; có thể xuống dòng khi cần. */
+.data-status {
+  margin: -5px 0 12px;
+  color: #748078;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.data-status:empty { display: none; }
+
+/* Lưới hiển thị sáu thẻ mỗi hàng ở màn hình lớn; minmax cho phép cột co đều. */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Mỗi thẻ là nút bấm chọn màu; transition làm trạng thái hover/selected rõ ràng hơn. */
+.color-card {
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #dce2dc;
+  border-radius: 11px;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+/* Nâng nhẹ thẻ khi rê chuột để cho biết có thể tương tác. */
+.color-card:hover {
+  transform: translateY(-2px);
+  border-color: #a8b9ad;
+  box-shadow: 0 6px 15px rgba(32,54,42,.1);
+}
+
+/* Viền và halo biểu thị màu đang được chọn. */
+.color-card.selected {
+  border-color: #396750;
+  box-shadow: 0 0 0 2px #396750;
+}
+
+/* Ô màu lấy giá trị từ biến --swatch được JavaScript gán theo dữ liệu màu. */
+.color-chip {
+  position: relative;
+  display: flex;
+  height: 82px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 9px;
+  color: #fff;
+  background: var(--swatch);
+}
+
+/* Mã màu đặt trên nền sáng để dễ đọc trên các màu nền khác nhau. */
+.color-code {
+  padding: 4px 6px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.92);
+  color: #34443b;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* Dấu kiểm ẩn mặc định; hiện khi thẻ cha có trạng thái selected. */
+.color-check {
+  display: grid;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 50%;
+  background: rgba(255,255,255,.16);
+  opacity: 0;
+}
+
+.color-card.selected .color-check { opacity: 1; }
+.color-check svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+/* Tách phần tên/mã khỏi ô màu và giữ nội dung trong một vùng đệm riêng. */
+.color-info {
+  display: block;
+  padding: 10px 10px 11px;
+}
+
+/* Tên màu một dòng; ellipsis thay phần bị tràn thay vì làm vỡ chiều rộng thẻ. */
+.color-name {
+  display: block;
+  overflow: hidden;
+  color: #34443a;
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Mã HEX hiển thị phụ bên dưới tên màu. */
+.color-hex {
+  display: block;
+  margin-top: 4px;
+  color: #879189;
+  font-size: 9px;
+}
+
+/* Thông báo thay cho lưới khi danh sách màu rỗng. */
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 32px;
+  border: 1px dashed #d1d9d1;
+  border-radius: 12px;
+  color: #748078;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Chân trang nằm dưới nội dung; hai đầu chứa thương hiệu và địa chỉ. */
+.site-footer {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(28px, calc((100% - 1120px) / 2));
+  border-top: 1px solid #e5e9e3;
+  color: #838d85;
+  background: #eef0e9;
+  font-size: 11px;
+}
+
+/* Nhấn nhẹ liên kết thương hiệu ở chân trang. */
+.footer-brand {
+  color: #31483b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Toast cố định ở góc dưới; trạng thái visible điều khiển độ mờ và vị trí. */
+.toast {
+  position: fixed;
+  z-index: 10;
+  right: 24px;
+  bottom: 24px;
+  max-width: min(360px, calc(100vw - 32px));
+  margin: 0;
+  padding: 12px 16px;
+  transform: translateY(15px);
+  border-radius: 9px;
+  color: #fff;
+  background: #203d32;
+  box-shadow: 0 8px 24px rgba(18, 35, 27, .2);
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.toast.visible { transform: translateY(0); opacity: 1; }
+
+/* Nội dung chỉ dành cho công nghệ hỗ trợ, không chiếm chỗ trên giao diện. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+/* Tablet: thu hẹp khung nội dung, giảm số cột và giảm padding hai bên. */
+@media (max-width: 800px) {
+  .page-content { width: min(100% - 36px, 680px); padding-top: 28px; }
+  .color-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .featured-color { grid-template-columns: minmax(210px, .78fr) 1.2fr; }
+  .featured-details { padding: 20px; }
+  .site-header { padding-right: 18px; padding-left: 18px; }
+  .site-footer { padding-right: 18px; padding-left: 18px; }
+}
+
+/* Điện thoại: thu nhỏ header, thẻ chi tiết, chữ và khoảng cách để vừa màn hình. */
+@media (max-width: 560px) {
+  .site-header { min-height: 56px; grid-template-columns: 1fr auto 1fr; }
+  .brand { gap: 6px; font-size: 16px; }
+  .brand-mark { width: 26px; height: 26px; border-radius: 8px; font-size: 14px; }
+  .main-nav { height: 56px; gap: 16px; }
+  .main-nav a { font-size: 10px; }
+  .header-actions { gap: 6px; }
+  .page-content { width: calc(100% - 28px); padding: 23px 0 34px; }
+  .section-heading { align-items: flex-start; }
+  .eyebrow { margin-bottom: 6px; font-size: 9px; }
+  h1 { max-width: 290px; font-size: 23px; }
+  .delivery-note { margin-top: 18px; padding: 6px 8px; font-size: 9px; }
+  .category-list { gap: 6px; margin: 17px 0 13px; }
+  .category-chip { min-height: 29px; padding: 0 10px; font-size: 9px; }
+  .featured-color { grid-template-columns: 1fr 1.2fr; min-height: 172px; border-radius: 12px; }
+  .featured-swatch { min-height: 172px; padding: 12px; }
+  .featured-code { padding: 4px 6px; font-size: 8px; }
+  .featured-name span { font-size: 8px; }
+  .featured-name h2 { font-size: 20px; }
+  .featured-details { padding: 12px; }
+  .selected-description { margin-bottom: 10px; font-size: 9px; line-height: 1.45; }
+  .product-options { gap: 5px; margin-bottom: 11px; }
+  .option-button { min-height: 25px; padding: 0 7px; border-radius: 6px; font-size: 8px; }
+  .purchase-row { flex-wrap: wrap; gap: 7px; }
+  .volume-select select { min-width: 48px; height: 29px; padding: 0 5px; font-size: 9px; }
+  .price { font-size: 11px; }
+  .add-button { min-height: 29px; padding: 0 9px; font-size: 8px; }
+  .add-button span { margin-left: 2px; font-size: 12px; }
+  .copy-code { margin-top: 8px; font-size: 8px; }
+  .colors-heading { margin: 23px 0 11px; }
+  .colors-heading h2 { font-size: 16px; }
+  .colors-heading p, .result-count { font-size: 9px; }
+  .color-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .color-chip { height: 64px; padding: 6px; }
+  .color-code { padding: 3px 5px; font-size: 7px; }
+  .color-check { width: 18px; height: 18px; }
+  .color-info { padding: 7px 7px 8px; }
+  .color-name { font-size: 9px; }
+  .color-hex { margin-top: 3px; font-size: 8px; }
+  .site-footer { min-height: 52px; padding: 0 14px; font-size: 9px; }
+  .footer-brand { font-size: 12px; }
+}
+
+/* Điện thoại rất hẹp: giảm thêm khoảng cách menu và vùng nội dung sản phẩm. */
+@media (max-width: 370px) {
+  .main-nav { gap: 9px; }
+  .main-nav a { font-size: 9px; }
+  .brand { font-size: 14px; }
+  .featured-color { grid-template-columns: .85fr 1.15fr; }
+  .featured-details { padding: 9px; }
+  .selected-description { font-size: 8px; }
+  .add-button { padding: 0 6px; }
+}
+
+/* Tôn trọng cài đặt giảm chuyển động của người dùng, nhưng vẫn giữ trạng thái cuối. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

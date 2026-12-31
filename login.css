@@ -1,64 +1,105 @@
 /* Biến màu và font dùng chung cho trang đăng nhập. */
 :root {
+  /* Font nội dung ưu tiên Inter, rồi dùng Segoe UI và Arial làm font dự phòng. */
   font-family: Inter, "Segoe UI", Arial, sans-serif;
+  /* Màu chữ mặc định của nội dung trang đăng nhập. */
   color: #172b2e;
+  /* Nền trang đăng nhập là trắng. */
   background: #ffffff;
+  /* Màu xanh chủ đạo dùng cho logo, nút và liên kết. */
   --green: #0d3a3d;
+  /* Màu xanh đậm hơn dùng khi hover nút đăng nhập. */
   --green-dark: #082f32;
+  /* Màu viền chung của ô nhập, nút Google và đường phân cách. */
   --line: #d7dfdc;
+  /* Màu chữ phụ dùng cho mô tả và nhãn. */
   --muted: #66777a;
 }
 
 /* Reset kích thước phần tử và thiết lập nền toàn trang. */
 * { box-sizing: border-box; }
 body {
+  /* Giữ chiều cao tối thiểu bằng toàn bộ màn hình để có thể căn giữa khối đăng nhập. */
   min-height: 100vh;
+  /* Xóa margin mặc định của trình duyệt. */
   margin: 0;
+  /* Nền trắng đồng nhất với :root. */
   background: #ffffff;
 }
 
 /* Bố cục căn giữa khối xác thực theo chiều dọc và ngang. */
 .auth-shell {
+  /* Khối đăng nhập chiếm toàn chiều ngang. */
   width: 100%;
+  /* Chiều cao tối thiểu bằng toàn màn hình. */
   min-height: 100vh;
+  /* Dùng flexbox để xếp logo, card và liên kết theo chiều dọc. */
   display: flex;
+  /* Xếp các phần tử từ trên xuống dưới. */
   flex-direction: column;
+  /* Căn tất cả phần tử vào giữa theo chiều ngang. */
   align-items: center;
+  /* Tạo khoảng cách phía trên lớn để card nằm gần vùng tâm màn hình. */
   padding: 176px 16px 24px;
 }
 
 /* Kiểu logo thương hiệu và biểu tượng chữ đầu. */
 .brand {
+  /* Xếp ô logo và tên thương hiệu trên cùng một hàng. */
   display: flex;
+  /* Căn biểu tượng và chữ theo trục dọc. */
   align-items: center;
+  /* Khoảng cách giữa biểu tượng và tên thương hiệu. */
   gap: 8px;
+  /* Tách logo khỏi card đăng nhập bên dưới. */
   margin-bottom: 14px;
+  /* Màu chữ xanh đen của thương hiệu. */
   color: #10262a;
+  /* Font có chân tạo phong cách logo. */
   font-family: Georgia, "Times New Roman", serif;
+  /* Cỡ chữ tên thương hiệu. */
   font-size: 16px;
+  /* Làm tên thương hiệu đậm. */
   font-weight: 700;
+  /* Bỏ gạch chân mặc định của liên kết. */
   text-decoration: none;
 }
 .brand-mark {
+  /* Kích thước ô chữ S. */
   width: 21px;
+  /* Chiều cao ô chữ S. */
   height: 21px;
+  /* Dùng Grid để căn chữ S vào giữa. */
   display: grid;
+  /* Căn chữ S ở chính giữa ô. */
   place-items: center;
+  /* Bo góc ô logo. */
   border-radius: 5px;
+  /* Chữ S có màu trắng. */
   color: #ffffff;
+  /* Nền ô chữ S là màu xanh chủ đạo. */
   background: var(--green);
+  /* Font logo đồng nhất với tên thương hiệu. */
   font-family: Georgia, "Times New Roman", serif;
+  /* Cỡ chữ ký hiệu. */
   font-size: 12px;
+  /* Đặt line-height bằng 1 để chữ không bị lệch dọc. */
   line-height: 1;
 }
 
 /* Khung biểu mẫu đăng nhập. */
 .auth-card {
+  /* Giới hạn chiều rộng card để form nhỏ gọn. */
   width: 300px;
+  /* Tạo đệm trong card. */
   padding: 24px 20px 18px;
+  /* Viền nhạt bao quanh card. */
   border: 1px solid #d3dcd9;
+  /* Bo góc card. */
   border-radius: 12px;
+  /* Nền card là trắng. */
   background: #fff;
+  /* Tạo bóng nhẹ làm card nổi khỏi nền. */
   box-shadow: 0 5px 18px rgba(24, 48, 49, .12);
 }
 
@@ -180,6 +221,11 @@ input:focus {
   background: var(--green);
 }
 .primary-button:hover { background: var(--green-dark); }
+.primary-button:disabled,
+.google-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
 
 /* Đường phân cách "hoặc" giữa hai phương thức đăng nhập. */
 .divider {

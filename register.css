@@ -1,17 +1,37 @@
 /* Biến màu và font dùng chung cho trang đăng ký. */
 :root {
-  font-family: Arial, sans-serif;
-  color: #33392d;
-  background: #f3efdf;
-  --green: #68764f;
-  --green-dark: #4c593b;
-  --cream: #fffdf6;
-  --line: #e3dece;
+  /* Trang đăng ký dùng chung họ font với trang chủ và trang đăng nhập. */
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  /* Màu chữ mặc định. */
+  color: #172b2e;
+  /* Nền trắng đồng bộ với trang đăng nhập và trang chủ. */
+  background: #ffffff;
+  /* Màu xanh chủ đạo đồng bộ với thương hiệu Sơn Mộc. */
+  --green: #0d3a3d;
+  /* Màu xanh đậm dùng khi rê chuột vào nút. */
+  --green-dark: #082f32;
+  /* Nền card trắng để nhất quán với trang đăng nhập. */
+  --cream: #ffffff;
+  /* Màu viền xanh-xám nhạt đồng bộ hệ thống. */
+  --line: #d7dfdc;
 }
 
 /* Reset kích thước phần tử, căn giữa thẻ đăng ký trong trang. */
 * { box-sizing: border-box; }
-body { display: grid; min-height: 100vh; margin: 0; padding: 24px; place-items: center; }
+body {
+  /* Dùng Grid để căn card đăng ký chính xác vào trung tâm màn hình. */
+  display: grid;
+  /* Chiều cao tối thiểu bằng toàn màn hình. */
+  min-height: 100vh;
+  /* Xóa margin mặc định. */
+  margin: 0;
+  /* Tạo đệm quanh card. */
+  padding: 24px;
+  /* Căn card vào giữa cả hai trục. */
+  place-items: center;
+  /* Nền trắng đồng bộ thương hiệu Sơn Mộc. */
+  background: #ffffff;
+}
 
 /* Thẻ chứa toàn bộ biểu mẫu đăng ký. */
 .auth-card { width: min(100%, 390px); padding: 36px; border: 1px solid var(--line); border-radius: 12px; background: var(--cream); box-shadow: 0 12px 35px rgba(54, 60, 42, .08); }
@@ -44,6 +64,10 @@ input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(104, 118, 7
 
 /* Liên kết sang trang đăng nhập và thông báo trạng thái. */
 .primary-button:hover { background: var(--green-dark); }
+.primary-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
 .switch-page { margin: 22px 0 0; color: #777a6e; text-align: center; font-size: 13px; }
 .switch-page a { color: var(--green-dark); font-weight: 600; text-decoration: none; }
 .status-message { min-height: 16px; margin: 12px 0 0; color: var(--green-dark); text-align: center; font-size: 12px; line-height: 1.5; }

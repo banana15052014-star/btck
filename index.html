@@ -1,14 +1,116 @@
 <!DOCTYPE html>
+<!-- Khai báo HTML5 để trình duyệt bật chế độ render tiêu chuẩn. -->
 <html lang="vi">
 <head>
+  <!-- Unicode giúp hiển thị đúng toàn bộ dấu và ký tự tiếng Việt. -->
   <meta charset="UTF-8">
-  <!-- Tự động chuyển người dùng sang trang đăng nhập sau khi tải xong. -->
-  <meta http-equiv="refresh" content="0; url=login.html">
+  <!-- viewport giúp bố cục responsive phù hợp với màn hình mobile. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Đang chuyển đến đăng nhập | Sắc Nhà</title>
+  <!-- theme-color đổi màu thanh trình duyệt trên thiết bị hỗ trợ. -->
+  <meta name="theme-color" content="#f5f6f1">
+  <!-- description được công cụ tìm kiếm và mạng xã hội dùng làm tóm tắt trang. -->
+  <meta name="description" content="Khám phá bảng màu sơn Sơn Mộc và chọn sắc màu phù hợp cho ngôi nhà của bạn.">
+  <!-- Tiêu đề hiển thị trên tab trình duyệt. -->
+  <title>Bảng màu sơn | Sơn Mộc</title>
+  <!-- Tải stylesheet riêng của trang chủ/bảng màu. -->
+  <link rel="stylesheet" href="css/home.css">
+  <!-- script module cho phép import Firebase và chạy JavaScript theo chuẩn ES module. -->
+  <script type="module" src="js/home.js"></script>
 </head>
 <body>
-  <!-- Liên kết dự phòng nếu trình duyệt không hỗ trợ chuyển hướng tự động. -->
-  <p>Đang chuyển đến trang <a href="login.html">đăng nhập</a>...</p>
+  <!-- Thanh điều hướng: thương hiệu, liên kết bảng màu và tài khoản/giỏ hàng. -->
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Sơn Mộc - Trang chủ">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>Sơn Mộc</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a href="#colors">Sản phẩm</a>
+      <a class="active" href="#colors">Bảng màu</a>
+      <a href="payment.html">Thanh toán</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="account-link" href="login.html" aria-label="Đăng nhập">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.6-3.1 2.8-4.8 6.5-4.8s5.9 1.7 6.5 4.8"/></svg>
+      </a>
+      <button class="cart-button" id="cart-button" type="button" aria-label="Giỏ hàng, 0 sản phẩm">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Nội dung chính của trang bảng màu. -->
+  <main class="page-content">
+    <section class="palette-section" id="colors" aria-labelledby="page-title">
+      <!-- Tiêu đề và thông tin giao hàng của bộ sưu tập. -->
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Tìm cảm hứng cho ngôi nhà</p>
+          <h1 id="page-title">Bảng màu sơn <span>Rêu ; Đất Nung</span></h1>
+        </div>
+        <p class="delivery-note"><span aria-hidden="true"></span> Giao hàng 24h</p>
+      </div>
+
+      <!-- Các nút lọc màu theo nhóm. -->
+      <div class="category-list" role="group" aria-label="Lọc bảng màu">
+        <span class="category-chip active" aria-current="true">Tất cả</span>
+      </div>
+
+      <!-- Thẻ xem   các tùy chọn mua sơn. -->
+      <section class="featured-color" aria-label="Màu đang chọn">
+        <div class="featured-swatch" id="featured-swatch" role="img" aria-label="Màu Rêu Rừng">
+          <span class="featured-code" id="featured-code">SM-01</span>
+          <div class="featured-name">
+            <span>Bộ sưu tập Rêu ; Xanh</span>
+            <h2 id="featured-name">Rêu Rừng</h2>
+          </div>
+        </div>
+        <div class="featured-details">
+          <p class="selected-description">Sắc rêu trầm ấm tạo cảm giác thư giãn cho phòng khách, phòng ngủ và những không gian sống hiện đại.</p>
+          <div class="product-options" aria-label="Tùy chọn sơn">
+            <button type="button" class="option-button selected" data-option-group="space">Nội thất</button>
+            <button type="button" class="option-button" data-option-group="space">Ngoại thất</button>
+            <button type="button" class="option-button selected" data-option-group="finish">Sơn bóng</button>
+            <button type="button" class="option-button" data-option-group="finish">Mờ</button>
+          </div>
+          <div class="purchase-row">
+            <label class="volume-select">
+              <span class="visually-hidden">Dung tích</span>
+              <select id="volume-select" aria-label="Chọn dung tích">
+                <option value="1">1L</option>
+                <option value="5" selected>5L</option>
+                <option value="18">18L</option>
+              </select>
+            </label>
+            <span class="price" id="price">Đang tải giá...</span>
+            <button class="add-button" id="add-to-cart" type="button" disabled>Thêm vào giỏ <span aria-hidden="true">+</span></button>
+          </div>
+          <p class="data-status" id="price-status" role="status" aria-live="polite">Đang tải giá...</p>
+          <button class="copy-code" id="copy-code" type="button">Sao chép mã màu <span id="copy-code-value">#2F5147</span></button>
+        </div>
+      </section>
+
+      <!-- Danh sách màu được JavaScript tạo từ Firestore hoặc dữ liệu mẫu. -->
+      <div class="colors-heading">
+        <div>
+          <h2>Tất cả màu phối sẵn</h2>
+          <p>Chọn một màu để xem chi tiết</p>
+        </div>
+        <span class="result-count" id="result-count">24 màu sắc</span>
+      </div>
+
+      <p class="data-status" id="data-status" role="status" aria-live="polite">Đang tải bảng màu...</p>
+      <div class="color-grid" id="color-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html">Sơn Mộc</a>
+    <span>142 Thảo Điền, TP. Thủ Đức</span>
+  </footer>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
 </body>
 </html>
